@@ -1,0 +1,147 @@
+/* ===================================
+   LAYOUT & GRID SYSTEM
+   =================================== */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* ===================================
+   CHART CONTAINERS
+   =================================== */
+
+.chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.chart-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary-gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-slow);
+}
+
+.chart-container:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-lg);
+}
+
+.chart-container:hover::before {
+    transform: scaleX(1);
+}
+
+/* Grid Sizes */
+.chart-container.full-width {
+    grid-column: span 12;
+}
+
+.chart-container.large {
+    grid-column: span 7;
+}
+
+.chart-container.small {
+    grid-column: span 5;
+}
+
+.chart-container:not(.full-width):not(.large):not(.small) {
+    grid-column: span 6;
+}
+
+/* ===================================
+   CHART HEADERS
+   =================================== */
+
+.chart-header {
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.chart-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.chart-header p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* ===================================
+   CHART CONTENT AREAS
+   =================================== */
+
+.chart {
+    min-height: 300px;
+    position: relative;
+}
+
+.chart svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* ===================================
+   RESPONSIVE GRID
+   =================================== */
+
+@media (max-width: 1200px) {
+
+    .chart-container.large,
+    .chart-container.small {
+        grid-column: span 12;
+    }
+
+    .chart-container:not(.full-width) {
+        grid-column: span 12;
+    }
+}
+
+@media (max-width: 768px) {
+    .charts-grid {
+        padding: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+
+    .chart-container {
+        padding: var(--spacing-md);
+    }
+
+    .chart {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .chart {
+        min-height: 200px;
+    }
+
+    .chart-header h2 {
+        font-size: 1rem;
+    }
+
+    .chart-header p {
+        font-size: 0.75rem;
+    }
+}

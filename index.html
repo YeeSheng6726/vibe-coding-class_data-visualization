@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Interactive Medical Charges Analytics Dashboard - Explore healthcare cost patterns with beautiful D3.js visualizations">
+    <title>Medical Charges Analytics Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/charts.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <p>Loading Medical Data...</p>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" style="opacity: 0;">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>🏥 Medical Charges Analytics</h1>
+                <p class="subtitle">Interactive Data Visualization Dashboard</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label>Region</label>
+                    <select id="filter-region" multiple>
+                        <option value="all" selected>All Regions</option>
+                        <option value="northeast">Northeast</option>
+                        <option value="northwest">Northwest</option>
+                        <option value="southeast">Southeast</option>
+                        <option value="southwest">Southwest</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Smoker Status</label>
+                    <div class="toggle-buttons">
+                        <button class="toggle-btn active" data-value="all">All</button>
+                        <button class="toggle-btn" data-value="yes">Smokers</button>
+                        <button class="toggle-btn" data-value="no">Non-Smokers</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Age Range: <span id="age-range-label">18 - 64</span></label>
+                    <div class="range-slider">
+                        <input type="range" id="age-min" min="18" max="64" value="18">
+                        <input type="range" id="age-max" min="18" max="64" value="64">
+                    </div>
+                </div>
+
+                <button id="reset-filters" class="btn-reset">Reset Filters</button>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="kpi-section">
+            <div class="kpi-card">
+                <div class="kpi-icon">💰</div>
+                <div class="kpi-content">
+                    <h3>Average Charge</h3>
+                    <p class="kpi-value" data-value="0">$0</p>
+                    <span class="kpi-subtitle">Per patient</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon">👥</div>
+                <div class="kpi-content">
+                    <h3>Total Patients</h3>
+                    <p class="kpi-value" data-value="0">0</p>
+                    <span class="kpi-subtitle">In dataset</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon">🚬</div>
+                <div class="kpi-content">
+                    <h3>Smoker Premium</h3>
+                    <p class="kpi-value" data-value="0">+0%</p>
+                    <span class="kpi-subtitle">Higher costs</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon">📊</div>
+                <div class="kpi-content">
+                    <h3>Age Range</h3>
+                    <p class="kpi-value" data-value="0">18-64</p>
+                    <span class="kpi-subtitle">Years old</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Charts Grid -->
+        <main class="charts-grid">
+            <!-- Histogram - Full Width -->
+            <section class="chart-container full-width">
+                <div class="chart-header">
+                    <h2>Charges Distribution</h2>
+                    <p>Distribution of medical insurance charges across all patients</p>
+                </div>
+                <div id="histogram-chart" class="chart"></div>
+            </section>
+
+            <!-- Smoker Impact -->
+            <section class="chart-container">
+                <div class="chart-header">
+                    <h2>Smoker Impact Analysis</h2>
+                    <p>Cost comparison between smokers and non-smokers</p>
+                </div>
+                <div id="smoker-chart" class="chart"></div>
+            </section>
+
+            <!-- Age vs Charges Scatter -->
+            <section class="chart-container large">
+                <div class="chart-header">
+                    <h2>Age vs Charges Correlation</h2>
+                    <p>Explore how age affects medical costs (size = BMI)</p>
+                </div>
+                <div id="scatter-chart" class="chart"></div>
+            </section>
+
+            <!-- BMI Donut -->
+            <section class="chart-container small">
+                <div class="chart-header">
+                    <h2>BMI Categories</h2>
+                    <p>Distribution by Body Mass Index</p>
+                </div>
+                <div id="bmi-chart" class="chart"></div>
+            </section>
+
+            <!-- Regional Radar -->
+            <section class="chart-container">
+                <div class="chart-header">
+                    <h2>Regional Comparison</h2>
+                    <p>Multi-metric analysis across regions</p>
+                </div>
+                <div id="radar-chart" class="chart"></div>
+            </section>
+
+            <!-- Children Violin -->
+            <section class="chart-container">
+                <div class="chart-header">
+                    <h2>Impact of Dependents</h2>
+                    <p>Charge distribution by number of children</p>
+                </div>
+                <div id="violin-chart" class="chart"></div>
+            </section>
+
+            <!-- Gender Comparison -->
+            <section class="chart-container">
+                <div class="chart-header">
+                    <h2>Gender Analysis</h2>
+                    <p>Male vs Female comparison</p>
+                </div>
+                <div id="gender-chart" class="chart"></div>
+            </section>
+
+            <!-- Heatmap -->
+            <section class="chart-container">
+                <div class="chart-header">
+                    <h2>Multi-Dimensional Heatmap</h2>
+                    <p>Region × Smoker × Age Groups</p>
+                </div>
+                <div id="heatmap-chart" class="chart"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Medical Charges Analytics Dashboard | Data Visualization with D3.js & Anime.js</p>
+            <p>Dataset: 1,339 medical insurance records</p>
+        </footer>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip"></div>
+
+    <!-- Scripts -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+
+    <script src="js/data-loader.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/charts/kpi-cards.js"></script>
+    <script src="js/charts/histogram.js"></script>
+    <script src="js/charts/smoker-impact.js"></script>
+    <script src="js/charts/scatter-plot.js"></script>
+    <script src="js/charts/bmi-donut.js"></script>
+    <script src="js/charts/radar-chart.js"></script>
+    <script src="js/charts/violin-plot.js"></script>
+    <script src="js/charts/gender-bar.js"></script>
+    <script src="js/charts/heatmap.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
